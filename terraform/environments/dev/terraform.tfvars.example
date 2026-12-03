@@ -1,0 +1,6 @@
+region           = "ap-mumbai-1"
+compartment_ocid = "ocid1.compartment.oc1..examplechangeme"
+alarm_email      = "you@example.com"
+load_balancer_id = "ocid1.loadbalancer.oc1..examplechangeme"
+trusted_addresses = ["203.0.113.0/24"]
+blocked_countries = []
