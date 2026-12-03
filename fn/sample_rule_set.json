@@ -1,0 +1,13 @@
+{
+  "_comment": "SIMULATED sample rule set, hand-written to demo the auditor. Not an exported OCI object.",
+  "default_action": "allow",
+  "actions": [
+    {"name": "allow", "type": "ALLOW"},
+    {"name": "block-403", "type": "RETURN_HTTP_RESPONSE", "code": 403}
+  ],
+  "rules": [
+    {"name": "allow-trusted-admin", "type": "ACCESS_CONTROL", "action": "allow", "condition": "source.address == '203.0.113.10'"},
+    {"name": "block-geo", "type": "ACCESS_CONTROL", "action": "block-403", "condition": "source.geo.country_code == 'KP'"},
+    {"name": "limit-per-client", "type": "REQUEST_RATE_LIMITING", "action": "block-403", "requests_limit": 600}
+  ]
+}
